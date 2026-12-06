@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ユニオンレイド状況</title>
+<style>
+  body { font-family: sans-serif; margin: 0; background: #f6f7f9; color: #1c2333; }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 16px; }
+  h1 { font-size: 22px; margin: 8px 0 4px; }
+  .meta { color: #5a6478; font-size: 13px; margin-bottom: 16px; }
+  .tabs { display: flex; gap: 8px; margin-bottom: 12px; }
+  .tab { flex: 1; padding: 10px 0; border: 1px solid #c9d1e0; background: #fff; border-radius: 8px; font-size: 15px; cursor: pointer; }
+  .tab.active { background: #2f4b7c; color: #fff; border-color: #2f4b7c; }
+  .boss { background: #fff; border: 1px solid #dde3ee; border-radius: 10px; padding: 12px 14px; margin-bottom: 10px; }
+  .boss-name { font-weight: bold; font-size: 16px; }
+  .code { background: #eef1f7; border-radius: 4px; padding: 1px 6px; font-size: 12px; color: #44506a; }
+  .weak { font-size: 13px; color: #8a5a00; }
+  .defeated { background: #c62828; color: #fff; border-radius: 4px; padding: 1px 8px; font-size: 12px; }
+  .boss-pct { font-size: 30px; font-weight: bold; margin: 6px 0 4px; }
+  .boss-pct.cum { font-size: 24px; }
+  .bar { background: #e6eaf2; border-radius: 4px; height: 10px; overflow: hidden; }
+  .bar-fill { background: #d35450; height: 100%; }
+  .boss-hp { color: #5a6478; font-size: 13px; margin-top: 4px; }
+  .no-record { color: #5a6478; }
+  h2 { font-size: 18px; margin: 22px 0 8px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .chip { padding: 6px 12px; border: 1px solid #c9d1e0; background: #fff; border-radius: 999px; font-size: 13px; cursor: pointer; }
+  .chip.active { background: #2f4b7c; color: #fff; border-color: #2f4b7c; }
+  table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid #dde3ee; border-radius: 10px; overflow: hidden; }
+  th, td { padding: 8px 10px; border-bottom: 1px solid #eef1f7; font-size: 14px; text-align: left; }
+  th { background: #f0f3f9; }
+  td.num, th.num { text-align: right; }
+  .summary { color: #5a6478; font-size: 13px; margin-bottom: 8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>ユニオンレイド状況</h1>
+  <div class="meta">ハムエッグ ／ [S47] 2026/12/3 20:00 – 2026/12/9 19:59 ／ HARD ／ Day 2（終了） ／ 最終更新 2026/12/06 03:10</div>
+  <div class="tabs"><button class="tab" data-lv="1">レベル1</button><button class="tab" data-lv="2">レベル2</button><button class="tab" data-lv="3">レベル3</button><button class="tab active" data-lv="4">レベル4</button></div>
+  <div class="panel" id="panel-1" hidden><p class="no-record">記録がありません</p></div><div class="panel" id="panel-2" hidden><p class="no-record">記録がありません</p></div><div class="panel" id="panel-3" hidden><div class="boss">
+  <div class="boss-head"><span class="boss-name">シニスター</span> <span class="code">P.S.I.D.</span> <span class="weak">（電撃弱点）</span> <span class="defeated">撃破</span></div>
+  <div class="boss-pct">0%</div>
+  <div class="bar"><div class="bar-fill" style="width:0%"></div></div>
+  <div class="boss-hp">0 / 292,445,295,750</div>
+</div><div class="boss">
+  <div class="boss-head"><span class="boss-name">ヘビーメタル</span> <span class="code">H.S.T.A.</span> <span class="weak">（水冷弱点）</span> <span class="defeated">撃破</span></div>
+  <div class="boss-pct">0%</div>
+  <div class="bar"><div class="bar-fill" style="width:0%"></div></div>
+  <div class="boss-hp">0 / 292,445,295,750</div>
+</div><div class="boss">
+  <div class="boss-head"><span class="boss-name">マザーホエール</span> <span class="code">Z.E.U.S.</span> <span class="weak">（鉄甲弱点）</span> <span class="defeated">撃破</span></div>
+  <div class="boss-pct">0%</div>
+  <div class="bar"><div class="bar-fill" style="width:0%"></div></div>
+  <div class="boss-hp">0 / 349,230,901,500</div>
+</div><div class="boss">
+  <div class="boss-head"><span class="boss-name">リビルドスプーキー</span> <span class="code">D.M.T.R.</span> <span class="weak">（風圧弱点）</span> <span class="defeated">撃破</span></div>
+  <div class="boss-pct">0%</div>
+  <div class="bar"><div class="bar-fill" style="width:0%"></div></div>
+  <div class="boss-hp">0 / 292,445,295,750</div>
+</div><div class="boss">
+  <div class="boss-head"><span class="boss-name">モダニア</span> <span class="code">A.N.M.I.</span> <span class="weak">（灼熱弱点）</span> <span class="defeated">撃破</span></div>
+  <div class="boss-pct">0%</div>
+  <div class="bar"><div class="bar-fill" style="width:0%"></div></div>
+  <div class="boss-hp">0 / 349,230,901,500</div>
+</div></div><div class="panel" id="panel-4"><div class="boss">
+  <div class="boss-head"><span class="boss-name">モダニア</span> <span class="code">A.N.M.I.</span> <span class="weak">（灼熱弱点）</span></div>
+  <div class="boss-pct cum">637,493,088,379</div>
+  <div class="boss-hp">累計ダメージ</div>
+</div></div>
+  <h2>メンバー参加状況</h2>
+  <div class="summary">32人中 32人が3回完了</div>
+  <div class="chips">
+    <button class="chip active" data-f="all">すべて（32人）</button>
+    <button class="chip" data-f="0">3回完了</button>
+    <button class="chip" data-f="1">あと1回</button>
+    <button class="chip" data-f="2">あと2回</button>
+    <button class="chip" data-f="3">あと3回</button>
+  </div>
+  <table>
+    <thead><tr><th>名前</th><th class="num">参加回数</th><th class="num">残り</th><th class="num">総ダメージ</th></tr></thead>
+    <tbody><tr data-rem="0"><td>アマカラ</td><td class="num">3回</td><td class="num">あと0回</td><td class="num">271,412,000,000</td></tr><tr data-rem="0"><td>鈴木一郎</td><td class="num">3回</td><td class="num">あと0回</td><td class="num">181,780,000,000</td></tr><tr data-rem="0"><td>みるくれ</td><td class="num">3回</td><td class="num">あと0回</td><td class="num">176,229,000,000</td></tr><tr data-rem="0"><td>やしきん</td><td class="num">3回</td><td class="num">あと0回</td><td class="num">164,642,000,000</td></tr><tr data-rem="0"><td>MT</td><td class="num">3回</td><td class="num">あと0回</td><td class="num">159,516,000,000</td></tr><tr data-rem="0"><td>おっきー</td><td class="num">3回</td><td class="num">あと0回</td><td class="num">154,451,000,000</td></tr><tr data-rem="0"><td>RYDIA</td><td class="num">3回</td><td class="num">あと0回</td><td class="num">151,982,000,000</td></tr><tr data-rem="0"><td>さかな</td><td class="num">3回</td><td class="num">あと0回</td><td class="num">145,884,000,000</td></tr><tr data-rem="0"><td>ハマ</td><td class="num">3回</td><td class="num">あと0回</td><td class="num">130,971,000,000</td></tr><tr data-rem="0"><td>MIO</td><td class="num">3回</td><td class="num">あと0回</td><td class="num">126,998,000,000</td></tr><tr data-rem="0"><td>MUR</td><td class="num">3回</td><td class="num">あと0回</td><td class="num">125,371,000,000</td></tr><tr data-rem="0"><td>TENORI</td><td class="num">3回</td><td class="num">あと0回</td><td class="num">124,341,000,000</td></tr><tr data-rem="0"><td>ランタダヨ・YT</td><td class="num">3回</td><td class="num">あと0回</td><td class="num">123,429,000,000</td></tr><tr data-rem="0"><td>いのけん</td><td class="num">3回</td><td class="num">あと0回</td><td class="num">119,921,000,000</td></tr><tr data-rem="0"><td>アキゼロシックス</td><td class="num">3回</td><td class="num">あと0回</td><td class="num">117,837,000,000</td></tr><tr data-rem="0"><td>だいかぞく</td><td class="num">3回</td><td class="num">あと0回</td><td class="num">117,747,000,000</td></tr><tr data-rem="0"><td>けろ</td><td class="num">3回</td><td class="num">あと0回</td><td class="num">112,730,000,000</td></tr><tr data-rem="0"><td>ロシナンテ</td><td class="num">3回</td><td class="num">あと0回</td><td class="num">108,860,000,000</td></tr><tr data-rem="0"><td>花子</td><td class="num">3回</td><td class="num">あと0回</td><td class="num">107,073,000,000</td></tr><tr data-rem="0"><td>綱吉</td><td class="num">3回</td><td class="num">あと0回</td><td class="num">104,934,000,000</td></tr><tr data-rem="0"><td>DARKNESS</td><td class="num">3回</td><td class="num">あと0回</td><td class="num">100,134,000,000</td></tr><tr data-rem="0"><td>REN</td><td class="num">3回</td><td class="num">あと0回</td><td class="num">98,606,000,000</td></tr><tr data-rem="0"><td>MIKENEKO</td><td class="num">3回</td><td class="num">あと0回</td><td class="num">89,450,000,000</td></tr><tr data-rem="0"><td>ぼうず</td><td class="num">3回</td><td class="num">あと0回</td><td class="num">87,154,000,000</td></tr><tr data-rem="0"><td>ROY</td><td class="num">3回</td><td class="num">あと0回</td><td class="num">80,127,000,000</td></tr><tr data-rem="0"><td>いしてむ</td><td class="num">3回</td><td class="num">あと0回</td><td class="num">75,045,000,000</td></tr><tr data-rem="0"><td>アーデル</td><td class="num">3回</td><td class="num">あと0回</td><td class="num">71,492,000,000</td></tr><tr data-rem="0"><td>まんG</td><td class="num">3回</td><td class="num">あと0回</td><td class="num">71,288,000,000</td></tr><tr data-rem="0"><td>KOU</td><td class="num">3回</td><td class="num">あと0回</td><td class="num">69,617,000,000</td></tr><tr data-rem="0"><td>カール</td><td class="num">3回</td><td class="num">あと0回</td><td class="num">63,467,000,000</td></tr><tr data-rem="0"><td>NAONAO</td><td class="num">3回</td><td class="num">あと0回</td><td class="num">51,693,000,000</td></tr><tr data-rem="0"><td>てんてん2ND</td><td class="num">3回</td><td class="num">あと0回</td><td class="num">32,243,000,000</td></tr></tbody>
+  </table>
+</div>
+<script>
+  document.querySelectorAll('.tab').forEach(function (t) {
+    t.addEventListener('click', function () {
+      document.querySelectorAll('.tab').forEach(function (x) { x.classList.remove('active'); });
+      t.classList.add('active');
+      document.querySelectorAll('.panel').forEach(function (p) { p.hidden = true; });
+      document.getElementById('panel-' + t.dataset.lv).hidden = false;
+    });
+  });
+  document.querySelectorAll('.chip').forEach(function (c) {
+    c.addEventListener('click', function () {
+      document.querySelectorAll('.chip').forEach(function (x) { x.classList.remove('active'); });
+      c.classList.add('active');
+      document.querySelectorAll('tbody tr').forEach(function (r) {
+        r.style.display = (c.dataset.f === 'all' || r.dataset.rem === c.dataset.f) ? '' : 'none';
+      });
+    });
+  });
+</script>
+</body>
+</html>
